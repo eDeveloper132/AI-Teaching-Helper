@@ -1,4 +1,4 @@
-# Gemini CLI Rules
+﻿# Gemini CLI Rules
 
 This file is generated during init for the selected agent.
 
@@ -208,3 +208,53 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+---
+
+# EduLoop AI Development Guidelines
+
+Auto-generated from all feature plans. Last updated: 2026-01-08
+
+## Active Technologies
+- Python 3.10+ + Flask, Flask-Login, PyMongo, Werkzeug (003-auth-system)
+- MongoDB (users collection) (003-auth-system)
+- Python 3.10+, HTML5/JS + Flask, Flask-Login, MongoDB, OpenAI GPT-4o (004-curriculum)
+- MongoDB (curriculums, users collections) (004-curriculum)
+- Python 3.10+, HTML5/JS + Flask, Tailwind CSS (004-curriculum)
+- MongoDB (Atlas) - No schema changes (004-curriculum)
+
+- Python 3.10+ + Flask, PyMongo, OpenAI (001-adaptive-learning-loop)
+- HTML5/JS + Tailwind CSS (CDN) (002-web-ui)
+- Flask-Login, Werkzeug (003-auth-system)
+- MongoDB (001-adaptive-learning-loop)
+
+## Project Structure
+
+```text
+app/
+├── agents/        # AI logic
+├── models/        # Data persistence
+├── routes/        # API and Web endpoints
+├── static/        # Frontend assets
+└── schemas/       # Pydantic models
+specs/             # Feature specifications and plans
+history/prompts/   # Prompt History Records (PHR)
+tests/             # Unit and integration tests
+```
+
+## Commands
+
+cd app; pytest; ruff check .
+
+## Code Style
+
+Python: Follow standard conventions, use Pydantic for I/O.
+
+## Recent Changes
+- 004-curriculum: Added Python 3.10+, HTML5/JS + Flask, Tailwind CSS
+- 004-curriculum: Fixed DuplicateKeyError and InvalidId crashes in curriculum generation and retrieval.
+- 004-curriculum: Improved curriculum progression reliability with type-flexible module matching.
+
+<!-- MANUAL ADDITIONS START -->
+<!-- MANUAL ADDITIONS END -->
+

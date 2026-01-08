@@ -1,0 +1,104 @@
+openapi: 3.0.0
+info:
+  title: EduLoop AI API
+  version: 1.0.0
+paths:
+  /api/learn:
+    post:
+      summary: Start a learning loop (Teach + Test)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [topic]
+              properties:
+                topic:
+                  type: string
+                  example: "Photosynthesis"
+      responses:
+        '200':
+          description: Returns explanation and quiz
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  explanation:
+                    type: string
+                  quiz:
+                    $ref: '#/components/schemas/Quiz'
+                  session_id:
+                    type: string
+
+  /api/submit:
+    post:
+      summary: Submit quiz answers and get analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizSubmission'
+      responses:
+        '200':
+          description: Analysis result (Pass or Remedial)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisResult'
+
+components:
+  schemas:
+    Quiz:
+      type: object
+      properties:
+        topic:
+          type: string
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+    
+    Question:
+      type: object
+      properties:
+        id: 
+          type: integer
+        text:
+          type: string
+        options:
+          type: array
+          items: 
+            type: string
+    
+    QuizSubmission:
+      type: object
+      required: [session_id, answers]
+      properties:
+        session_id:
+          type: string
+        answers:
+          type: array
+          items:
+            type: object
+            properties:
+              question_id:
+                type: integer
+              selected_option_index:
+                type: integer
+
+    AnalysisResult:
+      type: object
+      properties:
+        score:
+          type: number
+        passed:
+          type: boolean
+        feedback:
+          type: string
+        remedial_plan:
+          type: object
+        progression_plan:
+          type: object

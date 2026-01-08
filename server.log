@@ -1,0 +1,10 @@
+
+============================================================
+EDU-LOOP AI - FINAL RUN (ATLAS + ACTUAL LOGIC)
+============================================================
+   [OK] OpenAI API Key Found.
+   [OK] Connected to MongoDB Atlas (DNS Bypass)
+============================================================
+
+ * Serving Flask app 'app'
+ * Debug mode: on

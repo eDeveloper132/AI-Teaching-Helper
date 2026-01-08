@@ -1,55 +1,32 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 (New)
+- Modified principles: Established I. Tech Stack, II. Agent Architecture, III. Code Quality.
+- Added sections: None.
+- Removed sections: Placeholder principles IV-VI and generic Sections 2 & 3.
+- Templates requiring updates: None (Generic references used).
+-->
+# EduLoop-AI Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Technology & Stack Standards
+**Stack**: Python 3.10+, Flask (Application Factory pattern), OpenAI SDK (v1.0+), Pydantic v2 (Strict I/O), SQLite (via SQLAlchemy).
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Rationale**: Uniform stack ensures maintainability and compatibility. Pydantic v2 is strictly enforced for all data validation to ensure reliable agent I/O. Flask application factory pattern supports scalable testing and configuration.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Agent Architecture & Interaction
+**Structured Outputs Only**: Agents MUST never return raw text. They MUST return JSON validated by Pydantic models.
+**The Handoff**: Strict workflow enforcement: Teacher Agent → Examiner Agent → Analyst Agent. The Teacher cannot grade; it must hand off.
+**Stateless Logic**: Agents are functional units; state MUST be stored in the database, NOT in the Agent class.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
-
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
-
-### [PRINCIPLE_6_NAME]
-
-
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Code Quality & Security
+**Type Hinting**: Mandatory for ALL functions to ensure code clarity and static analysis capability.
+**Configuration**: Secrets and API keys MUST be loaded from `.env` files; never hardcoded.
+**Prompts**: No hardcoded prompts in route handlers. Prompts MUST be stored in a separate `prompts/` directory or dictionary to allow independent iteration.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-08 | **Last Amended**: 2026-01-08
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Rules**: This constitution supersedes all other documentation. Amendments require team consensus and a version bump. All PRs must verify compliance with these principles.

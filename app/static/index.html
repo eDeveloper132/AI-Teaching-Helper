@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLoop AI - Advanced Learning Platform</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans text-gray-800">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Header with user profile -->
+        <header class="mb-8 flex flex-col sm:flex-row justify-between items-center">
+            <div class="text-center sm:text-left mb-4 sm:mb-0">
+                <h1 class="text-4xl font-bold text-gray-900 mb-2">EduLoop AI</h1>
+                <p class="text-gray-600">Advanced Adaptive Learning & Assessment</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right">
+                    <p class="font-semibold text-gray-800" id="user-name">Guest User</p>
+                    <p class="text-sm text-gray-500" id="learning-stats">Not logged in</p>
+                </div>
+                <div id="auth-header-actions">
+                    <button id="btn-show-login" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-semibold hover:bg-brand-700 transition-colors">Login</button>
+                </div>
+                <div id="user-avatar" class="hidden w-12 h-12 rounded-full bg-brand-100 flex items-center justify-center">
+                    <span class="font-bold text-brand-600" id="user-initial">G</span>
+                </div>
+                <button id="btn-logout" class="hidden text-sm text-red-600 hover:underline ml-2">Logout</button>
+            </div>
+        </header>
+
+        <!-- Progress Tracking -->
+        <div id="progress-container" class="hidden mb-8">
+            <div class="progress-container">
+                <h3 class="font-semibold text-gray-800 mb-3">Learning Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" id="overall-progress"></div>
+                </div>
+                <div class="flex justify-between text-sm text-gray-600 mt-1">
+                    <span>0%</span>
+                    <span id="progress-percent">0%</span>
+                    <span>100%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div id="stats-dashboard" class="hidden stats-grid mb-8">
+            <div class="stat-card">
+                <div class="stat-value" id="total-topics">0</div>
+                <div class="stat-label">Topics Learned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avg-score">0%</div>
+                <div class="stat-label">Avg. Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="mastery-rate">0%</div>
+                <div class="stat-label">Mastery Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="streak-days">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+        </div>
+
+        <!-- Academic Performance View -->
+        <div id="view-performance" class="hidden">
+            <div class="academic-performance-container">
+                <div class="performance-header">
+                    <h2>Your Academic Performance</h2>
+                    <p>Detailed insights into your learning progress and achievements</p>
+                </div>
+
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <div class="metric-value" id="perf-total-sessions">0</div>
+                        <div class="metric-label">Sessions</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="metric-value" id="perf-total-topics">0</div>
+                        <div class="metric-label">Topics Covered</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="metric-value" id="perf-avg-score">0%</div>
+                        <div class="metric-label">Average Score</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="metric-value" id="perf-pass-rate">0%</div>
+                        <div class="metric-label">Pass Rate</div>
+                    </div>
+                </div>
+
+                <div class="performance-breakdown">
+                    <h3 class="breakdown-title">Performance by Difficulty</h3>
+                    <div id="difficulty-breakdown">
+                        <!-- Difficulty breakdown will be populated here -->
+                    </div>
+                </div>
+
+                <div class="performance-breakdown">
+                    <h3 class="breakdown-title">Subject Mastery</h3>
+                    <div id="subject-breakdown">
+                        <!-- Subject breakdown will be populated here -->
+                    </div>
+                </div>
+
+                <div class="performance-breakdown">
+                    <h3 class="breakdown-title">Recent Activity</h3>
+                    <div id="recent-activity">
+                        <!-- Recent activity will be populated here -->
+                    </div>
+                </div>
+
+                <div class="pt-6 flex justify-center">
+                    <button id="btn-back-to-dashboard" class="py-3 px-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-lg shadow transition-colors btn btn-outline">
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="app-container" class="bg-white rounded-xl shadow-lg p-6 md:p-10">
+            
+            <!-- VIEW: Login Screen -->
+            <div id="view-login" class="hidden space-y-6">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-bold text-gray-900">Welcome Back</h2>
+                    <p class="text-gray-500">Login to your account to save your progress.</p>
+                </div>
+                <div class="max-w-sm mx-auto space-y-4">
+                    <input type="email" id="login-email" placeholder="Email Address" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none">
+                    <input type="password" id="login-password" placeholder="Password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none">
+                    <button id="btn-do-login" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shadow transition-colors">Login</button>
+                    <p class="text-center text-sm text-gray-600">Don't have an account? <button id="btn-goto-signup" class="text-brand-600 hover:underline">Sign up</button></p>
+                </div>
+            </div>
+
+            <!-- VIEW: Signup Screen -->
+            <div id="view-signup" class="hidden space-y-6">
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl font-bold text-gray-900">Create Account</h2>
+                    <p class="text-gray-500">Join EduLoop AI and start your learning journey.</p>
+                </div>
+                <div class="max-w-sm mx-auto space-y-4">
+                    <input type="email" id="signup-email" placeholder="Email Address" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none">
+                    <input type="password" id="signup-password" placeholder="Create Password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none">
+                    <button id="btn-do-signup" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow transition-colors">Create Account</button>
+                    <p class="text-center text-sm text-gray-600">Already have an account? <button id="btn-goto-login" class="text-brand-600 hover:underline">Login</button></p>
+                </div>
+            </div>
+
+            <!-- Error Message (Hidden by default) -->
+            <div id="error-container" class="hidden mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                <p id="error-message" class="text-red-700 font-medium"></p>
+            </div>
+
+            <!-- VIEW: Start Screen -->
+            <div id="view-start" class="block space-y-6">
+                <div class="text-center space-y-4">
+                    <h2 class="text-2xl font-semibold text-gray-800">What do you want to learn today?</h2>
+                    <p class="text-gray-500">Enter a topic and AI will generate a personalized lesson for you.</p>
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button id="btn-continue-curriculum" class="py-4 px-6 bg-white border-2 border-brand-600 text-brand-600 font-semibold rounded-lg shadow hover:bg-brand-50 transition-colors text-lg flex items-center justify-center opacity-50 cursor-not-allowed">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                        </svg>
+                        Continue Curriculum
+                    </button>
+
+                    <button id="btn-view-performance" class="py-4 px-6 bg-white border-2 border-green-600 text-green-600 font-semibold rounded-lg shadow hover:bg-green-50 transition-colors text-lg flex items-center justify-center opacity-50 cursor-not-allowed">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-2.293 2.293a1 1 0 01-1.414-1.414l3-3a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd" />
+                        </svg>
+                        View Performance
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="topic-input" placeholder="e.g. Quantum Physics, Python Lists"
+                            class="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-all text-lg">
+
+                        <select id="difficulty-select" class="px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none bg-white text-lg">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <button id="btn-start" class="w-full py-3 px-6 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shadow transition-colors text-lg">
+                        Generate New Curriculum
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW: Curriculum Map -->
+            <div id="view-curriculum" class="hidden space-y-8">
+                <div class="text-center space-y-2">
+                    <h2 id="curriculum-topic" class="text-3xl font-bold text-gray-900">Roadmap</h2>
+                    <p id="curriculum-progress-text" class="text-gray-500 font-medium">0% Complete</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5 max-w-md mx-auto">
+                        <div id="curriculum-progress-bar" class="bg-brand-600 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="curriculum-modules-container" class="space-y-4 max-w-xl mx-auto">
+                    <!-- Modules will be injected here -->
+                </div>
+
+                <div class="pt-6 border-t flex justify-center space-x-4">
+                    <button id="btn-restart-curriculum" class="text-sm text-gray-500 hover:underline">Start New Topic</button>
+                    <button id="btn-curriculum-performance" class="text-sm text-brand-600 hover:underline font-semibold">View Performance</button>
+                </div>
+            </div>
+
+            <!-- VIEW: Loading State -->
+            <div id="view-loading" class="hidden py-12 flex flex-col items-center justify-center space-y-4">
+                <div class="spinner"></div>
+                <p class="text-gray-500 font-medium">Generating your personalized lesson...</p>
+                <p class="text-sm text-gray-400">Our AI is crafting the perfect learning experience for you</p>
+            </div>
+
+            <!-- VIEW: Explanation Screen -->
+            <div id="view-explanation" class="hidden space-y-6">
+                <div class="border-b pb-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-sm font-semibold text-brand-600 tracking-wider uppercase">Lesson</span>
+                        <h2 id="explanation-topic" class="text-3xl font-bold text-gray-900 mt-1">Topic Name</h2>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="btn-bookmark" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm">
+                            Bookmark
+                        </button>
+                        <button id="btn-share" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm">
+                            Share
+                        </button>
+                    </div>
+                </div>
+
+                <div id="explanation-content" class="prose prose-lg text-gray-700 leading-relaxed max-w-none">
+                    <!-- Markdown content will go here -->
+                </div>
+
+                <div class="pt-6 border-t flex justify-between">
+                    <button id="btn-back-to-start" class="py-3 px-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-lg shadow transition-colors btn btn-outline">
+                        Back to Topics
+                    </button>
+                    <button id="btn-take-quiz" class="py-3 px-8 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shadow transition-colors btn btn-primary">
+                        Take Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW: Quiz Screen (Phase 3) -->
+            <div id="view-quiz" class="hidden space-y-6">
+                <div class="border-b pb-4 flex justify-between items-end">
+                    <div>
+                        <span class="text-sm font-semibold text-brand-600 tracking-wider uppercase">Quiz</span>
+                        <h2 id="quiz-topic" class="text-2xl font-bold text-gray-900 mt-1">Topic Name</h2>
+                    </div>
+                    <div>
+                        <span id="quiz-progress" class="text-gray-500 font-medium">Question <span id="current-question">1</span> of <span id="total-questions">3</span></span>
+                        <div class="progress-bar mt-1">
+                            <div class="progress-bar-fill" id="quiz-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-questions-container" class="space-y-4">
+                    <!-- Questions will be injected here -->
+                </div>
+
+                <div class="pt-6 border-t flex justify-between">
+                    <button id="btn-back-to-explanation" class="py-3 px-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-lg shadow transition-colors btn btn-outline">
+                        Back to Lesson
+                    </button>
+                    <button id="btn-submit-quiz" class="py-3 px-8 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow transition-colors btn btn-success">
+                        Submit Answers
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW: Result Screen (Phase 3) -->
+            <div id="view-result" class="hidden space-y-8 text-center">
+                <div class="space-y-2">
+                    <h2 class="text-2xl font-bold text-gray-900">Quiz Results</h2>
+                    <div id="score-display" class="text-6xl font-extrabold text-brand-600">0%</div>
+                    <p id="result-passed" class="text-xl font-medium text-gray-700">Passed</p>
+                </div>
+
+                <!-- Curriculum Progress (Hidden if not in curriculum) -->
+                <div id="result-curriculum-progress" class="hidden bg-brand-50 p-4 rounded-lg border border-brand-100">
+                    <p class="text-sm font-semibold text-brand-700 mb-2 uppercase tracking-wider">Curriculum Progress</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="result-progress-bar" class="bg-brand-600 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                    <p id="result-progress-text" class="text-xs text-brand-600 mt-2 font-medium">0% Complete</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg text-left">
+                    <h3 class="font-semibold text-gray-900 mb-2">Detailed Feedback</h3>
+                    <p id="result-feedback" class="text-gray-700"></p>
+                </div>
+
+                <!-- Remedial Content (Only shown if needed) -->
+                <div id="remedial-section" class="hidden bg-yellow-50 p-6 rounded-lg text-left border border-yellow-200">
+                    <h3 class="font-semibold text-yellow-800 mb-2">Remedial Lesson</h3>
+                    <p class="text-sm text-yellow-700 mb-4">Let's review these concepts with a different approach.</p>
+                    <div id="remedial-content" class="prose prose-sm text-gray-700"></div>
+                </div>
+
+                <!-- Recommendations -->
+                <div id="recommendations-section" class="hidden bg-blue-50 p-6 rounded-lg text-left border border-blue-200">
+                    <h3 class="font-semibold text-blue-800 mb-2">Recommended Next Steps</h3>
+                    <ul id="recommendations-list" class="list-disc pl-5 text-blue-700 space-y-1"></ul>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row justify-center gap-4">
+                    <button id="btn-review-lesson" class="py-3 px-6 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg shadow transition-colors btn btn-primary">
+                        Review Lesson
+                    </button>
+                    <button id="btn-next-topic" class="py-3 px-6 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg shadow transition-colors btn btn-success">
+                        Next Topic
+                    </button>
+                    <button id="btn-restart" class="py-3 px-6 bg-gray-800 hover:bg-gray-900 text-white font-semibold rounded-lg shadow transition-colors btn">
+                        New Topic
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="mt-12 text-center text-gray-400 text-sm">
+            <p>&copy; 2026 EduLoop AI. Advanced Learning Platform.</p>
+            <p class="mt-1">Powered by AI & Adaptive Learning Technology</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
